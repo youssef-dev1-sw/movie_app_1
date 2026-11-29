@@ -20,7 +20,10 @@ class LoginNotifier extends AsyncNotifier<LoginResponse?> {
       final storage = StorageToken();
       final serv = ref.read(authServProvider);
       final respond = await serv.login(body: body);
+      print('USER ID FROM SUPABASE: ${respond.user.id}');
       await storage.saveToken(respond.access_token, respond.refresh_token);
+      await storage.saveIdUser(respond.user.id);
+      print('USER ID FROM STORAGE: ${await storage.getIdUser()}');
       state = AsyncData(respond);
     } on DioException catch (e, stackTrace) {
       final exception = ErrorHandle.handle(e);

@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movie_app_1/appbage/views/moviebage.dart';
@@ -91,7 +93,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     const Text(
                       'Sign in to continue watching',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white, fontSize: 15),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                      ),
                     ),
                   ],
                 ),
@@ -217,6 +222,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               await ref
                                   .read(loginNotifierProvider.notifier)
                                   .loginUser(body);
+
+                              if (!context.mounted) return;
+
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const Moviebage(),
+                                ),
+                              );
                             } catch (_) {}
                           },
                           style: ElevatedButton.styleFrom(
@@ -241,7 +255,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         width: double.infinity,
                         height: 55,
                         child: Center(
-                          child: CircularProgressIndicator(color: primaryRed),
+                          child: CircularProgressIndicator(
+                            color: primaryRed,
+                          ),
                         ),
                       ),
                       error: (error, stackTrace) => Column(
@@ -265,13 +281,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                   await ref
                                       .read(loginNotifierProvider.notifier)
                                       .loginUser(body);
-
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => Moviebage(),
-                                    ),
-                                  );
                                 } catch (_) {}
                               },
                               style: ElevatedButton.styleFrom(
@@ -297,7 +306,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         children: [
                           const Text(
                             "Don't have an account? ",
-                            style: TextStyle(color: darkText, fontSize: 14),
+                            style: TextStyle(
+                              color: darkText,
+                              fontSize: 14,
+                            ),
                           ),
                           GestureDetector(
                             onTap: () {

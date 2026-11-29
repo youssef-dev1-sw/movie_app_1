@@ -9,6 +9,6 @@ final refreshServProvider = Provider<RefreshServ>((ref) {
 });
 
 final refreshNotifierProvider =
-    AsyncNotifierProvider.autoDispose<RefreshNotifier, LoginResponse?>(
+    AsyncNotifierProvider<RefreshNotifier, LoginResponse?>(
       RefreshNotifier.new,
     );

@@ -12,7 +12,7 @@ class StorageToken {
     await pref.setString("user_id", userId);
   }
 
-  Future<String?>  getIdUser() async {
+  Future<String?> getIdUser() async {
     final pref = await SharedPreferences.getInstance();
     return pref.getString("user_id");
   }

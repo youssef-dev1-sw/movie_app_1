@@ -6,7 +6,7 @@ import 'package:retrofit/http.dart';
 
 part 'refresh_serv.g.dart';
 
-@RestApi(baseUrl: 'sb_publishable_rgJTaU1zmo5kkmkQ3e8goA_s_qe9HcU')
+@RestApi(baseUrl: 'https://zqbswfxpzrbvibcvjvqn.supabase.co')
 abstract class RefreshServ {
   factory RefreshServ(Dio dio) = _RefreshServ;
 

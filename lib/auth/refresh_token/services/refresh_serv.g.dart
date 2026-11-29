@@ -13,7 +13,7 @@ part of 'refresh_serv.dart';
 
 class _RefreshServ implements RefreshServ {
   _RefreshServ(this._dio, {this.baseUrl, this.errorLogger}) {
-    baseUrl ??= 'sb_publishable_rgJTaU1zmo5kkmkQ3e8goA_s_qe9HcU';
+    baseUrl ??= 'https://zqbswfxpzrbvibcvjvqn.supabase.co';
   }
 
   final Dio _dio;

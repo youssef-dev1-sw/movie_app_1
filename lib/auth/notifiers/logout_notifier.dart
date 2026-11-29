@@ -11,12 +11,12 @@ class LogoutNotifier extends AsyncNotifier<void> {
   }
 
   Future<void> logOutUser() async {
-    final storage = StorageToken();
+    final storage =  StorageToken();
     state = AsyncLoading();
     try {
       final serv = ref.read(authServProvider);
       await serv.logout();
-      storage.logout();
+      await storage.logout();
       state = AsyncData(null);
     } catch (e, stackTrace) {
       state = AsyncValue.error(e, stackTrace);
