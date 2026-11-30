@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movie_app_1/favorite/providers/favourite_provider.dart';
+import 'package:movie_app_1/local/storage_token.dart';
 
 class FavouriteBage extends ConsumerStatefulWidget {
   const FavouriteBage({super.key});
@@ -30,6 +31,29 @@ class _FavouriteBageState extends ConsumerState<FavouriteBage> {
         ),
         centerTitle: false,
         iconTheme: const IconThemeData(color: Colors.white),
+        actions: [
+          TextButton.icon(
+            onPressed: () async {
+              final userId = await StorageToken().getIdUser();
+
+              if (userId == null) return;
+
+              await ref
+                  .read(deleteNotifierProvider.notifier)
+                  .deleteAllMovies(userId);
+
+              ref.invalidate(getFavNotifierProvider);
+            },
+            icon: const Icon(
+              Icons.delete_sweep_outlined,
+              color: Colors.redAccent,
+            ),
+            label: const Text(
+              'Clear All',
+              style: TextStyle(color: Colors.redAccent),
+            ),
+          ),
+        ],
       ),
       body: movieState.when(
         data: (data) {
@@ -66,7 +90,8 @@ class _FavouriteBageState extends ConsumerState<FavouriteBage> {
             padding: const EdgeInsets.all(16),
             itemCount: data.length,
             itemBuilder: (context, index) {
-              final movie = data[index].my_movies;
+              final favorite = data[index];
+              final movie = favorite.my_movies;
 
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
@@ -160,8 +185,14 @@ class _FavouriteBageState extends ConsumerState<FavouriteBage> {
                                 ),
                                 const SizedBox(width: 8),
                                 IconButton(
-                                  onPressed: () {
-                                    
+                                  onPressed: () async {
+                                    await ref
+                                        .read(deleteNotifierProvider.notifier)
+                                        .deleteSpecMovie(
+                                          favorite.id.toString(),
+                                        );
+
+                                    ref.invalidate(getFavNotifierProvider);
                                   },
                                   icon: const Icon(
                                     Icons.delete_outline,

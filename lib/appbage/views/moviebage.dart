@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -48,16 +47,10 @@ class _MoviebageState extends ConsumerState<Moviebage> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const FavouriteBage(),
-                ),
+                MaterialPageRoute(builder: (context) => const FavouriteBage()),
               );
             },
-            icon: const Icon(
-              Icons.favorite,
-              color: Colors.redAccent,
-              size: 25,
-            ),
+            icon: const Icon(Icons.favorite, color: Colors.redAccent, size: 25),
             tooltip: 'My Favorites',
           ),
 
@@ -94,16 +87,11 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                       if (!context.mounted) return;
 
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Logout failed: $e'),
-                        ),
+                        SnackBar(content: Text('Logout failed: $e')),
                       );
                     }
                   },
-                  icon: const Icon(
-                    Icons.logout,
-                    color: Colors.redAccent,
-                  ),
+                  icon: const Icon(Icons.logout, color: Colors.redAccent),
                   tooltip: 'Logout',
                 ),
         ],
@@ -122,8 +110,7 @@ class _MoviebageState extends ConsumerState<Moviebage> {
 
           return GridView.builder(
             padding: const EdgeInsets.all(12),
-            gridDelegate:
-                const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 16,
@@ -257,8 +244,9 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                                         foregroundColor: Colors.white,
                                         padding: EdgeInsets.zero,
                                         shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -277,8 +265,8 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                                         : () async {
                                             try {
                                               final storage = StorageToken();
-                                              final userId =
-                                                  await storage.getIdUser();
+                                              final userId = await storage
+                                                  .getIdUser();
 
                                               if (userId == null) {
                                                 throw Exception(
@@ -286,8 +274,7 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                                                 );
                                               }
 
-                                              final body =
-                                                  FavoritereQuestModel(
+                                              final body = FavoritereQuestModel(
                                                 user_id: userId,
                                                 movie_id: movie.id,
                                               );
@@ -298,11 +285,16 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                                                         .notifier,
                                                   )
                                                   .addToMyFav(body);
+                                                  
+                                              ref.invalidate(
+                                                getFavNotifierProvider,
+                                              );
 
                                               if (!context.mounted) return;
 
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
                                                 const SnackBar(
                                                   content: Text(
                                                     'Added to favorites ❤️',
@@ -313,8 +305,9 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                                             } catch (e) {
                                               if (!context.mounted) return;
 
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
                                                 SnackBar(
                                                   content: Text(
                                                     'Failed to add favorite: $e',
@@ -330,11 +323,9 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                                       size: 23,
                                     ),
                                     style: IconButton.styleFrom(
-                                      backgroundColor:
-                                          const Color(0xff302027),
+                                      backgroundColor: const Color(0xff302027),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(8),
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
                                     ),
                                   ),
@@ -352,9 +343,7 @@ class _MoviebageState extends ConsumerState<Moviebage> {
           );
         },
         loading: () => const Center(
-          child: CircularProgressIndicator(
-            color: Colors.redAccent,
-          ),
+          child: CircularProgressIndicator(color: Colors.redAccent),
         ),
         error: (error, stackTrace) => Center(
           child: Text(

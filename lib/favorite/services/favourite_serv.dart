@@ -16,4 +16,15 @@ abstract class FavouriteServ {
 
   @GET('/rest/v1/favourite?select=*,my_movies(*)')
   Future<List<FavouriteRespondModel>> getAllFavourite();
+
+  @DELETE('/rest/v1/favourite')
+  Future<void>deleteSpecMovie({
+    @Query('id') required String id
+  });
+
+  @DELETE('/rest/v1/favourite')
+  Future<void>deleteAllMovies({
+    @Query('user_id') required String userId
+  });
+
 }
