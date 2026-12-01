@@ -279,29 +279,56 @@ class _MoviebageState extends ConsumerState<Moviebage> {
                                                 movie_id: movie.id,
                                               );
 
-                                              await ref
+                                              final result = await ref
                                                   .read(
                                                     addFavNotifierProvider
                                                         .notifier,
                                                   )
-                                                  .addToMyFav(body);
-                                                  
-                                              ref.invalidate(
-                                                getFavNotifierProvider,
-                                              );
+                                                  .addToMyFav(
+                                                    userId,
+                                                    movie.id,
+                                                    body,
+                                                  );
+
+                                              if (result) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                      const SnackBar(
+                                                        content: Text(
+                                                          'This movie is already added ❤️',
+                                                        ),
+                                                      ),
+                                                    );
+                                              } else {
+                                                ref.invalidate(
+                                                  getFavNotifierProvider,
+                                                );
+
+                                                ScaffoldMessenger.of(
+                                                  context,
+                                                ).showSnackBar(
+                                                  const SnackBar(
+                                                    content: Text(
+                                                      'Added to favorites ❤️',
+                                                    ),
+                                                    backgroundColor:
+                                                        Colors.green,
+                                                  ),
+                                                );
+                                              }
 
                                               if (!context.mounted) return;
 
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    'Added to favorites ❤️',
-                                                  ),
-                                                  backgroundColor: Colors.green,
-                                                ),
-                                              );
+                                              // ScaffoldMessenger.of(
+                                              //   context,
+                                              // ).showSnackBar(
+                                              //   const SnackBar(
+                                              //     content: Text(
+                                              //       'Added to favorites ❤️',
+                                              //     ),
+                                              //     backgroundColor: Colors.green,
+                                              //   ),
+                                              // );
                                             } catch (e) {
                                               if (!context.mounted) return;
 
